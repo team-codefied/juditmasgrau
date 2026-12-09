@@ -1,6 +1,6 @@
 # juditmasgrau.com (Astro)
 
-Author site for Judit Masgrau Gomollón, ES/CA. Built with Astro 6+, TypeScript, plain CSS, `@astrojs/node` adapter, Stripe Checkout.
+Author site for Judit Masgrau Gomollón, ES/CA. Built with Astro 6+, TypeScript, plain CSS, `@astrojs/vercel` adapter (deployed on Vercel), Stripe Checkout.
 
 ## Commands
 
@@ -8,10 +8,10 @@ Author site for Judit Masgrau Gomollón, ES/CA. Built with Astro 6+, TypeScript,
 npm install
 npm run dev        # http://localhost:4321
 npm run build      # type-check + production build into dist/
-node dist/server/entry.mjs   # run the built site (HOST/PORT env vars supported)
+
 ```
 
-Pages are prerendered static HTML. Only `/api/*` runs on the server (needs the Node adapter, or swap it for your host's adapter in `astro.config.mjs`).
+Pages are prerendered static HTML. Only `/api/*` runs on the server (Vercel adapter; swap it in `astro.config.mjs` for another host).
 
 ## Environment variables (`.env.example`)
 

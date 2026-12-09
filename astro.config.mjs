@@ -1,16 +1,16 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
-import node from '@astrojs/node';
+import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 
 // Pages are prerendered (static) by default. Only /api/* routes opt in to
 // server rendering with `export const prerender = false`, which is why an
-// adapter is required. Swap `@astrojs/node` for your host's adapter
-// (Vercel, Netlify, Cloudflare...) if you deploy elsewhere. See README.md.
+// adapter is required. This project deploys on Vercel; swap `@astrojs/vercel` for
+// another host's adapter (Node, Netlify, Cloudflare...) if you deploy elsewhere.
 export default defineConfig({
   site: 'https://juditmasgrau.com',
   output: 'static',
-  adapter: node({ mode: 'standalone' }),
+  adapter: vercel(),
   integrations: [
     sitemap({ filter: (page) => !/\/(success|cancel)\/?$/.test(page) }),
   ],
