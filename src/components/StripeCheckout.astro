@@ -7,8 +7,10 @@ import tomasCa from '../assets/tomas-portada-ca.jpg';
 import { SITE, SIGNED_PRODUCTS, MAX_QUANTITY } from '../config/site';
 
 const products = [
-  { p: SIGNED_PRODUCTS.feli, es: feliEs, ca: feliCa, note: { es: 'Tapa blanda · firmado y dedicado', ca: 'Tapa tova · signat i dedicat' } },
-  { p: SIGNED_PRODUCTS.tomas, es: tomasEs, ca: tomasCa, note: { es: 'Tapa blanda a todo color · firmado y dedicado', ca: 'Tapa tova a tot color · signat i dedicat' } },
+  { p: SIGNED_PRODUCTS.feliEs, cover: feliEs, title: 'Feli, David y el lenguaje de los valientes', note: 'Castellano · tapa blanda · firmado y dedicado' },
+  { p: SIGNED_PRODUCTS.feliCa, cover: feliCa, title: 'Feli, David i el llenguatge dels valents', note: 'Català · tapa tova · signat i dedicat' },
+  { p: SIGNED_PRODUCTS.tomasEs, cover: tomasEs, title: 'Tomás el campesino y la oruga Conchita', note: 'Castellano · tapa blanda a todo color · firmado y dedicado' },
+  { p: SIGNED_PRODUCTS.tomasCa, cover: tomasCa, title: 'Tomàs el pagès i l’eruga Conxita', note: 'Català · tapa tova a tot color · signat i dedicat' },
 ];
 const fmt = (c: number) => `${c / 100} €`;
 ---
@@ -23,13 +25,12 @@ const fmt = (c: number) => `${c / 100} €`;
     </div>
 
     <div class="shop" data-checkout data-email={SITE.email}>
-      {products.map(({ p, es, ca, note }, i) => (
-        <div class="item" data-reveal style={`--i:${i}`} data-product={p.id}>
-          <Image data-l="es" class="thumb" src={es} alt={`Portada de ${p.name.es}`} height={240} loading="lazy" />
-          <Image data-l="ca" class="thumb" src={ca} alt={`Coberta de ${p.name.ca}`} height={240} loading="lazy" />
-          <h3><span data-l="es">{p.name.es.replace(' (firmado)', '')}</span><span data-l="ca">{p.name.ca.replace(' (signat)', '')}</span></h3>
+      {products.map(({ p, cover, title, note }, i) => (
+        <div class="item" data-reveal style={`--i:${i % 2}`} data-product={p.id}>
+          <Image class="thumb" src={cover} alt={`Portada de ${title}`} height={240} loading="lazy" />
+          <h3 lang={p.lang}>{title}</h3>
           <div class="price">{fmt(p.unitAmount)}</div>
-          <p class="small"><span data-l="es">{note.es}</span><span data-l="ca">{note.ca}</span></p>
+          <p class="small" lang={p.lang}>{note}</p>
           <label class="qty">
             <span data-l="es">Cantidad</span><span data-l="ca">Quantitat</span>
             <select data-qty>
@@ -94,7 +95,7 @@ const fmt = (c: number) => `${c / 100} €`;
           window.location.assign(data.url);
         } catch {
           setBusy(false);
-          const title = item.querySelector('h3 [data-l="' + lang + '"]')?.textContent ?? '';
+          const title = item.querySelector('h3')?.textContent ?? '';
           const href = `mailto:${email}?subject=${encodeURIComponent(t.subj + title)}&body=${encodeURIComponent(t.body)}`;
           msg.replaceChildren(document.createTextNode(t.fail + ' '));
           const a = document.createElement('a');

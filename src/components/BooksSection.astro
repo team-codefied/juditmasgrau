@@ -13,59 +13,80 @@ import { AMAZON } from '../config/site';
       <span class="eyebrow"><span data-l="es">En castellano y en catalán</span><span data-l="ca">En català i en castellà</span></span>
       <h2><span data-l="es">Los libros</span><span data-l="ca">Els llibres</span></h2>
       <p>
-        <span data-l="es">Dos historias para leer en casa y en el aula, disponibles en Amazon.</span>
-        <span data-l="ca">Dues històries per llegir a casa i a l’aula, disponibles a Amazon.</span>
+        <span data-l="es">Dos historias, cada una en dos ediciones: castellano y catalán. Disponibles en Amazon.</span>
+        <span data-l="ca">Dues històries, cadascuna en dues edicions: castellà i català. Disponibles a Amazon.</span>
       </p>
     </div>
 
+    <h3 class="book-group"><span data-l="es">Feli, David y el lenguaje de los valientes</span><span data-l="ca">Feli, David i el llenguatge dels valents</span></h3>
     <div class="book-grid">
       <BookCard
         index={0}
-        coverEs={feliEs}
-        coverCa={feliCa}
-        eyebrow={{ es: 'Juvenil · De 10 a 14 años', ca: 'Juvenil · De 10 a 14 anys' }}
-        title={{ es: 'Feli, David y el lenguaje de los valientes', ca: 'Feli, David i el llenguatge dels valents' }}
-        tagline={{ es: 'Una historia de amistad, resiliencia y unión', ca: 'Una història d’amistat, resiliència i unió' }}
-        description={{
-          es: [
-            'Feli es una niña adoptada de China que, a sus nueve años, se siente diferente y, a menudo, sola en el colegio. Las burlas y la exclusión hacen que cada día sea un reto, hasta que conoce a David, un nuevo compañero que también sufre rechazo por su síndrome de Tourette.',
-            'Juntos descubren que, aunque el mundo a veces pueda ser duro, la amistad, la empatía y el valor de ser uno mismo pueden convertirse en una fuerza poderosa.',
-            'A través de su historia, Feli y David aprenden a apoyarse, a alzar la voz y a demostrar que la verdadera valentía no está en ser perfectos, sino en aceptarse, cuidarse y caminar unidos frente a la adversidad.',
-            'Una historia emotiva y esperanzadora sobre el respeto, la diversidad y el poder de la amistad.',
-          ],
-          ca: [
-            'La Feli és una nena adoptada de la Xina que, amb nou anys, se sent diferent i, sovint, sola a l’escola. Les burles i l’exclusió fan que cada dia sigui un repte, fins que coneix en David, un company nou que també pateix rebuig per la seva síndrome de Tourette.',
-            'Junts descobreixen que, encara que el món de vegades pugui ser dur, l’amistat, l’empatia i el valor de ser un mateix es poden convertir en una força poderosa.',
-            'Una història emotiva i esperançadora sobre el respecte, la diversitat i el poder de l’amistat, per llegir a casa i a l’aula.',
-          ],
-        }}
-        amazonUrl={AMAZON.feli.primary}
-        extras={[
-          { href: AMAZON.feli.paperback, es: 'Tapa blanda', ca: 'Tapa tova (castellà)' },
-          { href: AMAZON.feli.catalan, es: 'En catalán', ca: 'En català' },
+        lang="es"
+        cover={feliEs}
+        eyebrow="Juvenil · De 10 a 14 años"
+        title="Feli, David y el lenguaje de los valientes"
+        tagline="Una historia de amistad, resiliencia y unión"
+        description={[
+          'Feli es una niña adoptada de China que, a sus nueve años, se siente diferente y, a menudo, sola en el colegio. Las burlas y la exclusión hacen que cada día sea un reto, hasta que conoce a David, un nuevo compañero que también sufre rechazo por su síndrome de Tourette.',
+          'Juntos descubren que, aunque el mundo a veces pueda ser duro, la amistad, la empatía y el valor de ser uno mismo pueden convertirse en una fuerza poderosa.',
+          'A través de su historia, Feli y David aprenden a apoyarse, a alzar la voz y a demostrar que la verdadera valentía no está en ser perfectos, sino en aceptarse, cuidarse y caminar unidos frente a la adversidad.',
+          'Una historia emotiva y esperanzadora sobre el respeto, la diversidad y el poder de la amistad.',
         ]}
+        amazonUrl={AMAZON.feli.primary}
+        extras={[{ href: AMAZON.feli.paperback, label: 'Tapa blanda' }]}
       />
       <BookCard
         index={1}
-        coverEs={tomasEs}
-        coverCa={tomasCa}
-        eyebrow={{ es: 'Álbum ilustrado · De 3 a 7 años', ca: 'Àlbum il·lustrat · De 3 a 7 anys' }}
-        title={{ es: 'Tomás el campesino y la oruga Conchita', ca: 'Tomàs el pagès i l’eruga Conxita' }}
-        tagline={{ es: '«Eres perfecta tal y como eres, y pronto todos lo verán.»', ca: '«Ets perfecta tal com ets, i aviat tothom ho veurà.»' }}
-        description={{
-          es: [
-            'En este tierno y colorido cuento, los niños descubrirán que la verdadera belleza y el valor se encuentran en el interior. A través de la oruga Conchita y el sabio campesino Tomás, los pequeños lectores aprenderán la importancia de la paciencia y la aceptación de las diferencias que nos hacen únicos.',
-            'Una historia mágica sobre cómo cada ser, sin importar su tamaño o apariencia, es especial. Recomendado para niños de 3 a 7 años. Una joya para compartir y reflexionar en familia.',
-          ],
-          ca: [
-            'Els animals del jardí es riuen de la Conxita, una eruga petita i verda. Però en Tomàs, el pagès, sap que dins seu s’amaga un secret meravellós.',
-            'En aquest conte tendre i ple de color, els infants descobriran que la veritable bellesa i el valor es troben a l’interior, i aprendran la importància de la paciència i de l’acceptació de les diferències que ens fan únics.',
-            'Recomanat per a infants de 3 a 7 anys. Una joia per compartir i reflexionar en família.',
-          ],
-        }}
+        lang="ca"
+        cover={feliCa}
+        eyebrow="Juvenil · De 10 a 14 anys"
+        title="Feli, David i el llenguatge dels valents"
+        tagline="Una història d’amistat, resiliència i unió"
+        description={[
+          'La Feli és una nena adoptada de la Xina que, amb nou anys, se sent diferent i, sovint, sola a l’escola. Les burles i l’exclusió fan que cada dia sigui un repte, fins que coneix en David, un company nou que també pateix rebuig per la seva síndrome de Tourette.',
+          'Junts descobreixen que, encara que el món de vegades pugui ser dur, l’amistat, l’empatia i el valor de ser un mateix es poden convertir en una força poderosa.',
+          'Una història emotiva i esperançadora sobre el respecte, la diversitat i el poder de l’amistat, per llegir a casa i a l’aula.',
+        ]}
+        amazonUrl={AMAZON.feli.catalan}
+      />
+    </div>
+
+    <h3 class="book-group"><span data-l="es">Tomás el campesino y la oruga Conchita</span><span data-l="ca">Tomàs el pagès i l’eruga Conxita</span></h3>
+    <div class="book-grid">
+      <BookCard
+        index={2}
+        lang="es"
+        cover={tomasEs}
+        eyebrow="Álbum ilustrado · De 3 a 7 años"
+        title="Tomás el campesino y la oruga Conchita"
+        tagline="«Eres perfecta tal y como eres, y pronto todos lo verán.»"
+        description={[
+          'En este tierno y colorido cuento, los niños descubrirán que la verdadera belleza y el valor se encuentran en el interior. A través de la oruga Conchita y el sabio campesino Tomás, los pequeños lectores aprenderán la importancia de la paciencia y la aceptación de las diferencias que nos hacen únicos.',
+          'Una historia mágica sobre cómo cada ser, sin importar su tamaño o apariencia, es especial. Recomendado para niños de 3 a 7 años. Una joya para compartir y reflexionar en familia.',
+        ]}
         amazonUrl={AMAZON.tomas.primary}
-        extras={[{ href: AMAZON.tomas.catalan, es: 'En catalán', ca: 'En català' }]}
+      />
+      <BookCard
+        index={3}
+        lang="ca"
+        cover={tomasCa}
+        eyebrow="Àlbum il·lustrat · De 3 a 7 anys"
+        title="Tomàs el pagès i l’eruga Conxita"
+        tagline="«Ets perfecta tal com ets, i aviat tothom ho veurà.»"
+        description={[
+          'Els animals del jardí es riuen de la Conxita, una eruga petita i verda. Però en Tomàs, el pagès, sap que dins seu s’amaga un secret meravellós.',
+          'En aquest conte tendre i ple de color, els infants descobriran que la veritable bellesa i el valor es troben a l’interior, i aprendran la importància de la paciència i de l’acceptació de les diferències que ens fan únics.',
+          'Recomanat per a infants de 3 a 7 anys. Una joia per compartir i reflexionar en família.',
+        ]}
+        amazonUrl={AMAZON.tomas.catalan}
       />
     </div>
   </div>
 </section>
+
+<style>
+  .book-group { font-size: 1.05rem; font-family: var(--sans); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--green); text-align: center; margin: 56px 0 24px; }
+  .book-group::after { content: ''; display: block; width: 56px; height: 1px; background: var(--gold); margin: 14px auto 0; }
+  .book-group:first-of-type { margin-top: 0; }
+</style>

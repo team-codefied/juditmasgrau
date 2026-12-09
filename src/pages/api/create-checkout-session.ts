@@ -31,7 +31,7 @@ export const POST: APIRoute = async ({ request }) => {
       mode: 'payment',
       locale: 'es', // Stripe Checkout has no Catalan locale
       line_items: [
-        { quantity, price_data: { currency: 'eur', unit_amount: product.unitAmount, product_data: { name: product.name[lang] } } },
+        { quantity, price_data: { currency: 'eur', unit_amount: product.unitAmount, product_data: { name: product.name } } },
       ],
       shipping_address_collection: { allowed_countries: ['ES'] },
       phone_number_collection: { enabled: true },
@@ -44,7 +44,7 @@ export const POST: APIRoute = async ({ request }) => {
           text: { maximum_length: 60 },
         },
       ],
-      metadata: { productId: product.id, quantity: String(quantity), lang },
+      metadata: { productId: product.id, quantity: String(quantity), lang: product.lang },
       success_url: `${origin}/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/cancel`,
     });

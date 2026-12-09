@@ -39,16 +39,10 @@ export const AMAZON = {
  * Prices from the original site: Feli 14 EUR, Tomás 16 EUR, shipping in Spain included.
  */
 export const SIGNED_PRODUCTS = {
-  feli: {
-    id: 'feli',
-    unitAmount: 1400, // cents, EUR
-    name: { es: 'Feli, David y el lenguaje de los valientes (firmado)', ca: 'Feli, David i el llenguatge dels valents (signat)' },
-  },
-  tomas: {
-    id: 'tomas',
-    unitAmount: 1600,
-    name: { es: 'Tomás el campesino y la oruga Conchita (firmado)', ca: 'Tomàs el pagès i l’eruga Conxita (signat)' },
-  },
+  feliEs: { id: 'feliEs', lang: 'es', unitAmount: 1400, name: 'Feli, David y el lenguaje de los valientes (firmado)' },
+  feliCa: { id: 'feliCa', lang: 'ca', unitAmount: 1400, name: 'Feli, David i el llenguatge dels valents (signat)' },
+  tomasEs: { id: 'tomasEs', lang: 'es', unitAmount: 1600, name: 'Tomás el campesino y la oruga Conchita (firmado)' },
+  tomasCa: { id: 'tomasCa', lang: 'ca', unitAmount: 1600, name: 'Tomàs el pagès i l’eruga Conxita (signat)' },
 } as const;
 
 export type ProductId = keyof typeof SIGNED_PRODUCTS;
