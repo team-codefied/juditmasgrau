@@ -1,0 +1,184 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import BooksSection from '../components/BooksSection.astro';
+import StripeCheckout from '../components/StripeCheckout.astro';
+import portrait from '../assets/judit-huerto-vertical.jpg';
+import aboutImg from '../assets/judit.jpg';
+import feliPoster from '../assets/feli-poster.jpg';
+import tomasPoster from '../assets/tomas-poster.jpg';
+import { SITE, AMAZON } from '../config/site';
+
+const fp = await getImage({ src: feliPoster, width: 900, format: 'jpg' });
+const tp = await getImage({ src: tomasPoster, width: 900, format: 'jpg' });
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  url: SITE.url,
+  jobTitle: 'Escritora de literatura infantil y juvenil',
+  homeLocation: { '@type': 'Place', name: 'Barcelona' },
+  image: `${SITE.url}/og-image.jpg`,
+  author: [
+    { '@type': 'Book', name: 'Feli, David y el lenguaje de los valientes', inLanguage: 'es', url: AMAZON.feli.primary },
+    { '@type': 'Book', name: 'Tomás el campesino y la oruga Conchita', inLanguage: 'es', url: AMAZON.tomas.primary },
+    { '@type': 'Book', name: 'Feli, David i el llenguatge dels valents', inLanguage: 'ca', url: AMAZON.feli.catalan },
+    { '@type': 'Book', name: 'Tomàs el pagès i l’eruga Conxita', inLanguage: 'ca', url: AMAZON.tomas.catalan },
+  ],
+};
+---
+
+<BaseLayout
+  title="Judit Masgrau Gomollón · Literatura infantil y juvenil"
+  description="Judit Masgrau Gomollón, escritora de literatura infantil y juvenil de Barcelona. Feli, David y el lenguaje de los valientes y Tomás el campesino y la oruga Conchita, en castellano y en catalán. Ejemplares firmados, colegios y bibliotecas."
+  jsonLd={jsonLd}
+>
+  <section class="hero" id="inicio">
+    <span class="float a" aria-hidden="true"></span>
+    <span class="float b" aria-hidden="true"></span>
+    <span class="float c" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="portrait" data-reveal="left">
+        <Image src={portrait} alt="Retrato de Judit Masgrau Gomollón" width={720} loading="eager" fetchpriority="high" />
+      </div>
+      <div data-reveal style="--i:1">
+        <span class="eyebrow"><span data-l="es">Literatura infantil y juvenil · Barcelona</span><span data-l="ca">Literatura infantil i juvenil · Barcelona</span></span>
+        <h1>
+          <span data-l="es">Cuentos para crecer <em>con confianza</em></span>
+          <span data-l="ca">Contes per créixer <em>amb confiança</em></span>
+        </h1>
+        <div class="rule"></div>
+        <p class="lede" data-l="es">Soy Judit Masgrau Gomollón. Escribo historias sobre la amistad, las diferencias y el valor de ser uno mismo, para leer en casa y en el aula.</p>
+        <p class="lede" data-l="ca">Soc la Judit Masgrau Gomollón. Escric històries sobre l’amistat, les diferències i el valor de ser un mateix, per llegir a casa i a l’aula.</p>
+        <div class="btns">
+          <a class="btn" href="#libros"><span data-l="es">Descubre los libros</span><span data-l="ca">Descobreix els llibres</span><Icon name="arrow" /></a>
+          <a class="btn line" href="#tienda"><span data-l="es">Ejemplares firmados</span><span data-l="ca">Exemplars signats</span></a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>2</strong><span data-l="es">libros publicados</span><span data-l="ca">llibres publicats</span></div>
+          <div><strong>ES · CA</strong><span data-l="es">en dos idiomas</span><span data-l="ca">en dos idiomes</span></div>
+          <div><strong>3–14</strong><span data-l="es">años</span><span data-l="ca">anys</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="quote">
+    <div class="wrap" data-reveal>
+      <blockquote>
+        <span data-l="es">«Pedir ayuda no es de cobardes. Pedir ayuda también es ser valiente.»</span>
+        <span data-l="ca">«Demanar ajuda no és de covards. Demanar ajuda també és ser valent.»</span>
+      </blockquote>
+      <cite><span data-l="es">Feli, David y el lenguaje de los valientes</span><span data-l="ca">Feli, David i el llenguatge dels valents</span></cite>
+    </div>
+  </div>
+
+  <BooksSection />
+
+  <section class="about" id="autora">
+    <div class="wrap">
+      <div data-reveal="left">
+        <span class="eyebrow"><span data-l="es">La autora</span><span data-l="ca">L’autora</span></span>
+        <h2>Judit Masgrau Gomollón</h2>
+        <div class="rule"></div>
+        <div data-l="es">
+          <p>Judit Masgrau Gomollón es una escritora de literatura infantil y juvenil, nacida en Barcelona y apasionada por los viajes y el descubrimiento de nuevas culturas.</p>
+          <p>Adoptada y amante de la lectura desde pequeña, encontró en los libros una fuente de compañía, un refugio, aprendizaje e inspiración. Esa experiencia personal es el origen de su vocación literaria y de su deseo de escribir para los más pequeños.</p>
+          <p>A través de sus cuentos, busca transmitir valores, despertar emociones y ofrecer historias que ayuden a los niños a comprender el mundo y crecer con confianza, ilusión y sensibilidad.</p>
+          <p>Su mayor motivación es compartir con otros niños la magia que un día los libros le regalaron a ella.</p>
+        </div>
+        <div data-l="ca">
+          <p>Judit Masgrau Gomollón és una escriptora de literatura infantil i juvenil, nascuda a Barcelona i apassionada pels viatges i per descobrir noves cultures.</p>
+          <p>Adoptada i amant de la lectura des de petita, va trobar en els llibres una font de companyia, un refugi, aprenentatge i inspiració. Aquesta experiència personal és l’origen de la seva vocació literària i del seu desig d’escriure per als més petits.</p>
+          <p>A través dels seus contes, vol transmetre valors, despertar emocions i oferir històries que ajudin els infants a comprendre el món i a créixer amb confiança, il·lusió i sensibilitat.</p>
+          <p>La seva motivació més gran és compartir amb altres infants la màgia que un dia els llibres li van regalar a ella.</p>
+        </div>
+      </div>
+      <div class="about-img" data-reveal="right">
+        <Image src={aboutImg} alt="Judit Masgrau Gomollón sonriendo" width={640} loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="trailers" id="trailers">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <span class="eyebrow">Vídeo</span>
+        <h2><span data-l="es">Tráilers</span><span data-l="ca">Tràilers</span></h2>
+      </div>
+      <div class="videos">
+        <div class="video-card" data-reveal style="--i:0">
+          <video controls preload="none" poster={fp.src} width="640" height="360">
+            <source src="/video/feli-trailer.mp4" type="video/mp4" />
+          </video>
+          <p class="caption"><span data-l="es">Feli, David y el lenguaje de los valientes</span><span data-l="ca">Feli, David i el llenguatge dels valents · tràiler en castellà</span></p>
+        </div>
+        <div class="video-card" data-reveal style="--i:1">
+          <video controls preload="none" poster={tp.src} width="640" height="360">
+            <source src="/video/tomas-trailer.mp4" type="video/mp4" />
+          </video>
+          <p class="caption"><span data-l="es">Tomás el campesino y la oruga Conchita</span><span data-l="ca">Tomàs el pagès i l’eruga Conxita · tràiler en castellà</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="schools" id="colegios">
+    <div class="wrap">
+      <div data-reveal="left">
+        <span class="eyebrow"><span data-l="es">Colegios, bibliotecas y librerías</span><span data-l="ca">Escoles, biblioteques i llibreries</span></span>
+        <h2><span data-l="es">Visitas de autora</span><span data-l="ca">Visites d’autora</span></h2>
+        <p data-l="es">Visito colegios, bibliotecas y librerías de Barcelona para leer mis cuentos y hablar con los niños sobre la amistad, las diferencias y el acoso escolar. En castellano o en catalán.</p>
+        <p data-l="ca">Visito escoles, biblioteques i llibreries de Barcelona per llegir els meus contes i parlar amb els infants sobre l’amistat, les diferències i l’assetjament escolar. En català o en castellà.</p>
+        <div class="btns"><a class="btn light" href="#contacto"><span data-l="es">Solicitar una visita</span><span data-l="ca">Sol·licitar una visita</span></a></div>
+      </div>
+      <div data-reveal="right">
+        <div class="visit">
+          <h3><span data-l="es">Tomás · Infantil y primer ciclo</span><span data-l="ca">Tomàs · Infantil i cicle inicial</span></h3>
+          <p data-l="es">Lectura en voz alta y actividad sobre la paciencia y la aceptación.</p>
+          <p data-l="ca">Lectura en veu alta i activitat sobre la paciència i l’acceptació.</p>
+        </div>
+        <div class="visit">
+          <h3><span data-l="es">Feli · De 5.º de Primaria a 2.º de ESO</span><span data-l="ca">Feli · De 5è de Primària a 2n d’ESO</span></h3>
+          <p data-l="es">Charla y actividades para trabajar el acoso escolar en clase, con guía didáctica para el profesorado.</p>
+          <p data-l="ca">Xerrada i activitats per treballar l’assetjament escolar a classe, amb guia didàctica per al professorat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <StripeCheckout />
+
+  <section class="news" id="boletin">
+    <div class="wrap" data-reveal>
+      <span class="eyebrow"><span data-l="es">Boletín</span><span data-l="ca">Butlletí</span></span>
+      <h2><span data-l="es">Novedades de Judit</span><span data-l="ca">Novetats de la Judit</span></h2>
+      <p data-l="es">Apúntate y te escribiré solo cuando haya un cuento nuevo, una presentación o una visita cerca de ti. Sin spam, y te puedes dar de baja cuando quieras.</p>
+      <p data-l="ca">Apunta’t i t’escriuré només quan hi hagi un conte nou, una presentació o una visita a prop teu. Sense correu brossa, i et pots donar de baixa quan vulguis.</p>
+      <form id="news" data-email={SITE.email}>
+        <input type="email" id="news-email" required placeholder="tu@email.com" aria-label="Email" autocomplete="email" />
+        <button class="btn" type="submit"><span data-l="es">Apuntarme</span><span data-l="ca">Apuntar-me</span></button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { getLang } from '../scripts/ui';
+  // Newsletter: opens a pre-filled email until a mailing-list form URL (e.g. MailerLite) is configured.
+  const NEWSLETTER_FORM = '';
+  document.addEventListener('astro:page-load', () => {
+    const form = document.getElementById('news') as HTMLFormElement | null;
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = '1';
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = (document.getElementById('news-email') as HTMLInputElement).value;
+      if (NEWSLETTER_FORM) { window.open(`${NEWSLETTER_FORM}?email=${encodeURIComponent(v)}`, '_blank', 'noopener'); return; }
+      const ca = getLang() === 'ca';
+      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(ca ? 'Alta al butlletí' : 'Alta en el boletín')}&body=${encodeURIComponent('Email: ' + v)}`;
+    });
+  });
+</script>

@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import feliEs from '../assets/feli-portada.jpg';
+import feliCa from '../assets/feli-portada-ca.jpg';
+import tomasEs from '../assets/tomas-portada.jpg';
+import tomasCa from '../assets/tomas-portada-ca.jpg';
+import { SITE, SIGNED_PRODUCTS, MAX_QUANTITY } from '../config/site';
+
+const products = [
+  { p: SIGNED_PRODUCTS.feli, es: feliEs, ca: feliCa, note: { es: 'Tapa blanda · firmado y dedicado', ca: 'Tapa tova · signat i dedicat' } },
+  { p: SIGNED_PRODUCTS.tomas, es: tomasEs, ca: tomasCa, note: { es: 'Tapa blanda a todo color · firmado y dedicado', ca: 'Tapa tova a tot color · signat i dedicat' } },
+];
+const fmt = (c: number) => `${c / 100} €`;
+---
+
+<section id="tienda">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="eyebrow"><span data-l="es">Con dedicatoria</span><span data-l="ca">Amb dedicatòria</span></span>
+      <h2><span data-l="es">Ejemplares firmados</span><span data-l="ca">Exemplars signats</span></h2>
+      <p data-l="es">Te lo firmo con el nombre que me digas y te lo envío a casa, en castellano o en catalán. Envío a toda España incluido.</p>
+      <p data-l="ca">Te’l signo amb el nom que em diguis i te l’envio a casa, en català o en castellà. Enviament a tot Espanya inclòs.</p>
+    </div>
+
+    <div class="shop" data-checkout data-email={SITE.email}>
+      {products.map(({ p, es, ca, note }, i) => (
+        <div class="item" data-reveal style={`--i:${i}`} data-product={p.id}>
+          <Image data-l="es" class="thumb" src={es} alt={`Portada de ${p.name.es}`} height={240} loading="lazy" />
+          <Image data-l="ca" class="thumb" src={ca} alt={`Coberta de ${p.name.ca}`} height={240} loading="lazy" />
+          <h3><span data-l="es">{p.name.es.replace(' (firmado)', '')}</span><span data-l="ca">{p.name.ca.replace(' (signat)', '')}</span></h3>
+          <div class="price">{fmt(p.unitAmount)}</div>
+          <p class="small"><span data-l="es">{note.es}</span><span data-l="ca">{note.ca}</span></p>
+          <label class="qty">
+            <span data-l="es">Cantidad</span><span data-l="ca">Quantitat</span>
+            <select data-qty>
+              {Array.from({ length: MAX_QUANTITY }, (_, n) => <option value={n + 1}>{n + 1}</option>)}
+            </select>
+          </label>
+          <div>
+            <button type="button" class="btn buy" data-buy>
+              <span class="label"><span data-l="es">Pedir firmado</span><span data-l="ca">Demanar signat</span></span>
+              <span class="busy" hidden><span data-l="es">Un momento…</span><span data-l="ca">Un moment…</span></span>
+            </button>
+          </div>
+          <p class="checkout-msg" role="status" aria-live="polite" data-msg></p>
+        </div>
+      ))}
+    </div>
+    <p class="small center" style="margin-top:28px">
+      <span data-l="es">Pago seguro mediante Stripe. Tras pagar podrás indicar el nombre para la dedicatoria.</span>
+      <span data-l="ca">Pagament mitjançant Stripe. Un cop pagat podràs indicar el nom per a la dedicatòria.</span>
+    </p>
+  </div>
+</section>
+
+<script>
+  import { getLang } from '../scripts/ui';
+
+  const copy = {
+    es: { fail: 'No se ha podido iniciar el pago. Puedes pedirlo por email:', mail: 'Escribir a Judit', subj: 'Ejemplar firmado: ', body: 'Nombre para la dedicatoria:\nEn castellano o en catalán:\nDirección de envío:\nTeléfono:\n' },
+    ca: { fail: 'No s’ha pogut iniciar el pagament. Pots demanar-ho per correu:', mail: 'Escriure a la Judit', subj: 'Exemplar signat: ', body: 'Nom per a la dedicatòria:\nEn català o en castellà:\nAdreça d’enviament:\nTelèfon:\n' },
+  } as const;
+
+  function setup() {
+    const root = document.querySelector<HTMLElement>('[data-checkout]');
+    if (!root || root.dataset.bound) return;
+    root.dataset.bound = '1';
+    const email = root.dataset.email ?? '';
+
+    root.querySelectorAll<HTMLElement>('.item').forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('[data-buy]')!;
+      const msg = item.querySelector<HTMLElement>('[data-msg]')!;
+      const label = btn.querySelector<HTMLElement>('.label')!;
+      const busy = btn.querySelector<HTMLElement>('.busy')!;
+      const setBusy = (on: boolean) => { btn.disabled = on; btn.setAttribute('aria-busy', String(on)); label.hidden = on; busy.hidden = !on; };
+
+      btn.addEventListener('click', async () => {
+        const lang = getLang();
+        const t = copy[lang];
+        msg.textContent = '';
+        setBusy(true);
+        try {
+          const res = await fetch('/api/create-checkout-session', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              productId: item.dataset.product,
+              quantity: Number(item.querySelector<HTMLSelectElement>('[data-qty]')!.value),
+              locale: lang,
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.url) throw new Error(data.error || 'checkout_failed');
+          window.location.assign(data.url);
+        } catch {
+          setBusy(false);
+          const title = item.querySelector('h3 [data-l="' + lang + '"]')?.textContent ?? '';
+          const href = `mailto:${email}?subject=${encodeURIComponent(t.subj + title)}&body=${encodeURIComponent(t.body)}`;
+          msg.replaceChildren(document.createTextNode(t.fail + ' '));
+          const a = document.createElement('a');
+          a.href = href; a.textContent = t.mail;
+          msg.append(a);
+        }
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', setup);
+</script>

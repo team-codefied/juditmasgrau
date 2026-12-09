@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import logoDark from '../assets/logo-horizontal-dark.png';
+import Icon from './Icon.astro';
+import SocialIcons from './SocialIcons.astro';
+import { SITE } from '../config/site';
+
+const links = [
+  { href: '/#libros', es: 'Libros', ca: 'Llibres' },
+  { href: '/#autora', es: 'La autora', ca: 'L’autora' },
+  { href: '/#trailers', es: 'Tráilers', ca: 'Tràilers' },
+  { href: '/#colegios', es: 'Colegios', ca: 'Escoles' },
+  { href: '/#tienda', es: 'Ejemplares firmados', ca: 'Exemplars signats' },
+  { href: '/#boletin', es: 'Boletín', ca: 'Butlletí' },
+];
+---
+
+<footer id="contacto" class="site-footer">
+  <div class="wrap grid">
+    <div class="col brand">
+      <Image src={logoDark} alt="Judit Masgrau Gomollón · Literatura infantil y juvenil" width={320} loading="lazy" class="flogo" />
+      <p class="blurb">
+        <span data-l="es">Cuentos sobre la amistad, las diferencias y el valor de ser uno mismo.</span>
+        <span data-l="ca">Contes sobre l’amistat, les diferències i el valor de ser un mateix.</span>
+      </p>
+    </div>
+
+    <nav class="col" aria-label="Pie de página">
+      <h2 class="ft"><span data-l="es">Explora</span><span data-l="ca">Explora</span></h2>
+      <ul>
+        {links.map((l) => <li><a href={l.href}><span data-l="es">{l.es}</span><span data-l="ca">{l.ca}</span></a></li>)}
+      </ul>
+    </nav>
+
+    <div class="col">
+      <h2 class="ft"><span data-l="es">Contacto y redes</span><span data-l="ca">Contacte i xarxes</span></h2>
+      <p class="contact">
+        <span data-l="es">Visitas, presentaciones y prensa:</span><span data-l="ca">Visites, presentacions i premsa:</span><br />
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </p>
+      <SocialIcons tone="light" />
+    </div>
+  </div>
+
+  <div class="wrap legal-wrap">
+    <details id="privacidad" class="legal">
+      <summary><span data-l="es">Aviso legal y privacidad</span><span data-l="ca">Avís legal i privacitat</span></summary>
+      <p data-l="es">Responsable: Judit Masgrau Gomollón, Barcelona. Contacto: {SITE.email}. Usamos tu nombre, tu email y tu dirección solo para enviarte el boletín o el ejemplar que pidas y para responderte. No los cedemos a nadie, salvo al servicio de envío o de pago necesario para tu pedido. Puedes pedir acceder a tus datos, corregirlos o borrarlos escribiendo a ese email, y reclamar ante la Agencia Española de Protección de Datos (aepd.es). Esta web no usa cookies de seguimiento.</p>
+      <p data-l="ca">Responsable: Judit Masgrau Gomollón, Barcelona. Contacte: {SITE.email}. Fem servir el teu nom, el teu correu i la teva adreça només per enviar-te el butlletí o l’exemplar que demanis i per respondre’t. No els cedim a ningú, tret del servei d’enviament o de pagament necessari per a la teva comanda. Pots demanar accedir a les teves dades, corregir-les o esborrar-les escrivint a aquest correu, i reclamar davant l’Agencia Española de Protección de Datos (aepd.es). Aquest web no fa servir galetes de seguiment.</p>
+    </details>
+
+    <div class="bottom">
+      <p>© {new Date().getFullYear()} Judit Masgrau Gomollón · Barcelona · <a href="#privacidad" data-open-privacy><span data-l="es">Privacidad</span><span data-l="ca">Privacitat</span></a></p>
+      <p class="stripe">
+        <span data-l="es">Pagos procesados con</span><span data-l="ca">Pagaments processats amb</span>
+        <a href="https://stripe.com" target="_blank" rel="noopener noreferrer" aria-label="Stripe (se abre en una pestaña nueva)">
+          <Icon name="stripe" class="stripe-logo" />
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--green); color: #e8e1d3; padding: 88px 0 36px; position: relative; overflow: clip; }
+  .site-footer::before { content: ''; position: absolute; width: 480px; height: 480px; border-radius: 50%; border: 1px solid rgba(205,185,143,.18); right: -140px; top: -220px; }
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 64px; position: relative; }
+  .flogo { width: 300px; max-width: 100%; height: auto; display: block; margin-left: -4px; }
+  .blurb { margin-top: 22px; max-width: 24em; color: #cfc7b6; }
+  .ft { font-family: var(--sans); font-size: .74rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-soft); font-weight: 600; margin: 0 0 18px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .col a { text-decoration: none; transition: color .25s, padding-left .35s var(--ease); display: inline-block; padding: 4px 0; }
+  ul a:hover { color: #fff; padding-left: 8px; }
+  .contact { color: #cfc7b6; }
+  .contact a { color: #fff; border-bottom: 1px solid rgba(205,185,143,.5); padding: 0 0 1px; }
+  .contact a:hover { border-color: #fff; }
+  .legal-wrap { position: relative; margin-top: 56px; padding-top: 28px; border-top: 1px solid rgba(232,225,211,.16); }
+  .legal { font-size: .84rem; color: #bdb5a4; margin-bottom: 22px; }
+  .legal summary { cursor: pointer; width: fit-content; }
+  .legal p { margin-top: 12px; max-width: 70em; }
+  .bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px 32px; flex-wrap: wrap; font-size: .84rem; color: #bdb5a4; }
+  .bottom p { margin: 0; }
+  .bottom a { color: inherit; }
+  .stripe { display: flex; align-items: center; gap: 12px; }
+  .stripe a { display: inline-flex; opacity: .85; transition: opacity .25s, transform .35s var(--ease); }
+  .stripe a:hover { opacity: 1; transform: translateY(-2px); }
+  .stripe :global(.stripe-logo) { height: 34px; width: 34px; color: #fff; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; gap: 48px; } .brand { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; gap: 40px; } .site-footer { padding-top: 64px; } .bottom { flex-direction: column; align-items: flex-start; } }
+</style>

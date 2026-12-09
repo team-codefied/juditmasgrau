@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="Gracias por tu pedido · Judit Masgrau Gomollón" description="Gracias por tu pedido." noindex>
+  <section class="status-page">
+    <div class="wrap status-card" data-reveal>
+      <div class="status-icon"><Icon name="check" /></div>
+      <span class="eyebrow"><span data-l="es">Pedido recibido</span><span data-l="ca">Comanda rebuda</span></span>
+      <h1><span data-l="es">Gracias por tu pedido</span><span data-l="ca">Gràcies per la teva comanda</span></h1>
+      <p data-l="es">Stripe te enviará un recibo por email en cuanto se confirme el pago. Judit preparará tu ejemplar firmado y te lo enviará a la dirección que has indicado.</p>
+      <p data-l="ca">Stripe t’enviarà un rebut per correu quan es confirmi el pagament. La Judit prepararà el teu exemplar signat i te l’enviarà a l’adreça que has indicat.</p>
+      <div class="btns" style="justify-content:center"><a class="btn" href="/"><span data-l="es">Volver al inicio</span><span data-l="ca">Tornar a l’inici</span></a></div>
+    </div>
+  </section>
+</BaseLayout>

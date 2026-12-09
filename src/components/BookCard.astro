@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+
+interface Bilingual { es: string; ca: string }
+interface Props {
+  index?: number;
+  coverEs: ImageMetadata;
+  coverCa: ImageMetadata;
+  eyebrow: Bilingual;
+  title: Bilingual;
+  tagline: Bilingual;
+  /** Paragraphs; the first is always visible, the rest sit behind "read more". */
+  description: { es: string[]; ca: string[] };
+  amazonUrl: string;
+  /** Secondary Amazon links (other formats / Catalan edition). */
+  extras?: { href: string; es: string; ca: string }[];
+}
+const { index = 0, coverEs, coverCa, eyebrow, title, tagline, description, amazonUrl, extras = [] } = Astro.props;
+---
+
+<article class="book-card" data-reveal style={`--i:${index}`}>
+  <div class="book-stage">
+    <Image data-l="es" class="book-cover" src={coverEs} alt={`Portada de ${title.es}`} width={420} loading="lazy" />
+    <Image data-l="ca" class="book-cover" src={coverCa} alt={`Coberta de ${title.ca}`} width={420} loading="lazy" />
+  </div>
+  <div class="book-body">
+    <span class="eyebrow"><span data-l="es">{eyebrow.es}</span><span data-l="ca">{eyebrow.ca}</span></span>
+    <h3><span data-l="es">{title.es}</span><span data-l="ca">{title.ca}</span></h3>
+    <p class="tagline"><span data-l="es">{tagline.es}</span><span data-l="ca">{tagline.ca}</span></p>
+    {(['es', 'ca'] as const).map((l) => (
+      <div data-l={l} class="desc">
+        <p>{description[l][0]}</p>
+        {description[l].length > 1 && (
+          <details>
+            <summary>{l === 'es' ? 'Leer más' : 'Llegir-ne més'}</summary>
+            {description[l].slice(1).map((t) => <p>{t}</p>)}
+          </details>
+        )}
+      </div>
+    ))}
+
+    <div class="book-actions">
+      <a class="btn" href={amazonUrl} target="_blank" rel="noopener noreferrer">
+        <span data-l="es">Comprar en Amazon</span><span data-l="ca">Comprar a Amazon</span>
+        <Icon name="arrow" />
+        <span class="sr-only"><span data-l="es"> (se abre en una pestaña nueva)</span><span data-l="ca"> (s’obre en una pestanya nova)</span></span>
+      </a>
+      {extras.length > 0 && (
+        <div class="formats">
+          {extras.map((e) => (
+            <a class="link" href={e.href} target="_blank" rel="noopener noreferrer">
+              <span data-l="es">{e.es}</span><span data-l="ca">{e.ca}</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .desc :global(p) { color: var(--soft); }
+  details summary { cursor: pointer; width: fit-content; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: var(--green); margin-bottom: 12px; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: ' +'; color: var(--gold); }
+  details[open] summary::after { content: ' −'; }
+  details[open] summary { margin-bottom: 14px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

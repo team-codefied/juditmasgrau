@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="Pago cancelado · Judit Masgrau Gomollón" description="El pago se ha cancelado. No se ha realizado ningún cargo." noindex>
+  <section class="status-page">
+    <div class="wrap status-card" data-reveal>
+      <div class="status-icon"><Icon name="x" /></div>
+      <span class="eyebrow"><span data-l="es">Pago cancelado</span><span data-l="ca">Pagament cancel·lat</span></span>
+      <h1><span data-l="es">No se ha realizado ningún cargo</span><span data-l="ca">No s’ha fet cap càrrec</span></h1>
+      <p data-l="es">Has cancelado el pago antes de completarlo. Puedes volver cuando quieras y retomar tu pedido.</p>
+      <p data-l="ca">Has cancel·lat el pagament abans de completar-lo. Pots tornar quan vulguis i reprendre la teva comanda.</p>
+      <div class="btns" style="justify-content:center"><a class="btn" href="/#tienda"><span data-l="es">Volver a ejemplares firmados</span><span data-l="ca">Tornar als exemplars signats</span></a></div>
+    </div>
+  </section>
+</BaseLayout>

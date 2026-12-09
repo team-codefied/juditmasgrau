@@ -1,0 +1,126 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-horizontal.png';
+import Icon from './Icon.astro';
+import SocialIcons from './SocialIcons.astro';
+
+const nav = [
+  { href: '/#libros', es: 'Libros', ca: 'Llibres' },
+  { href: '/#autora', es: 'La autora', ca: 'L’autora' },
+  { href: '/#trailers', es: 'Tráilers', ca: 'Tràilers' },
+  { href: '/#colegios', es: 'Colegios', ca: 'Escoles' },
+  { href: '/#tienda', es: 'Firmados', ca: 'Signats' },
+  { href: '/#contacto', es: 'Contacto', ca: 'Contacte' },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Judit Masgrau Gomollón, inicio">
+      <Image src={logo} alt="Judit Masgrau Gomollón · Literatura infantil y juvenil" width={300} loading="eager" class="logo" />
+    </a>
+
+    <nav id="main-nav" class="nav" aria-label="Principal" data-nav>
+      <ul>
+        {nav.map((n, i) => (
+          <li style={`--i:${i}`}>
+            <a href={n.href}><span data-l="es">{n.es}</span><span data-l="ca">{n.ca}</span></a>
+          </li>
+        ))}
+      </ul>
+      <div class="nav-extras">
+        <SocialIcons />
+      </div>
+    </nav>
+
+    <div class="tools">
+      <div class="desk-social"><SocialIcons /></div>
+      <div class="lang" role="group" aria-label="Idioma / Llengua">
+        <button type="button" data-set-lang="es" lang="es" aria-label="Castellano">ES</button>
+        <button type="button" data-set-lang="ca" lang="ca" aria-label="Català">CA</button>
+      </div>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="main-nav" data-burger>
+        <span class="sr">Menú</span>
+        <Icon name="menu" class="i-open" />
+        <Icon name="close" class="i-close" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(251, 248, 243, .86);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s, box-shadow .3s, background .3s;
+  }
+  .site-header.scrolled { border-color: var(--rule); box-shadow: 0 10px 30px -20px rgba(31,29,27,.35); background: rgba(251,248,243,.95); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--header-h); transition: height .3s var(--ease); }
+  .scrolled .bar { height: 64px; }
+  .brand { display: block; flex: none; line-height: 0; }
+  .logo { height: 50px; width: auto; transition: height .3s var(--ease), transform .4s var(--ease); }
+  .scrolled .logo { height: 42px; }
+  .brand:hover .logo { transform: scale(1.02); }
+
+  .nav ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
+  .nav a {
+    text-decoration: none; font-size: .76rem; letter-spacing: .16em; text-transform: uppercase;
+    font-weight: 500; color: var(--soft); position: relative; padding: 8px 0; display: inline-block;
+    transition: color .25s;
+  }
+  .nav ul a::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: var(--gold);
+    transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease);
+  }
+  .nav ul a:hover { color: var(--ink); }
+  .nav ul a:hover::after { transform: scaleX(1); }
+  .nav-extras { display: none; }
+
+  .tools { display: flex; align-items: center; gap: 16px; }
+  .desk-social { display: block; }
+  .lang { display: flex; gap: 2px; font-size: .78rem; letter-spacing: .14em; background: var(--stone); border-radius: 999px; padding: 3px; }
+  .lang button {
+    border: 0; background: none; padding: 6px 11px; font: inherit; font-weight: 600; cursor: pointer;
+    color: var(--mute); border-radius: 999px; transition: background .25s, color .25s;
+  }
+  .lang button:hover { color: var(--ink); }
+  :global(html:not([data-lang='ca'])) .lang [data-set-lang='es'],
+  :global(html[data-lang='ca']) .lang [data-set-lang='ca'] { background: var(--green); color: #fff; }
+
+  .burger { display: none; width: 42px; height: 42px; border: 1px solid var(--rule); border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; place-items: center; padding: 0; }
+  .burger :global(svg) { width: 20px; height: 20px; grid-area: 1/1; transition: opacity .25s, transform .4s var(--ease); }
+  .burger :global(.i-close) { opacity: 0; transform: rotate(-90deg); }
+  .burger[aria-expanded='true'] :global(.i-open) { opacity: 0; transform: rotate(90deg); }
+  .burger[aria-expanded='true'] :global(.i-close) { opacity: 1; transform: none; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 1080px) {
+    .desk-social { display: none; }
+    .burger { display: grid; }
+    .nav {
+      position: absolute; left: 0; right: 0; top: 100%;
+      background: var(--paper); border-bottom: 1px solid var(--rule);
+      box-shadow: 0 30px 40px -30px rgba(31,29,27,.4);
+      padding: 8px 28px 28px;
+      visibility: hidden; opacity: 0; transform: translateY(-12px);
+      transition: opacity .35s var(--ease), transform .45s var(--ease), visibility 0s .45s;
+    }
+    .nav.open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+    .nav ul { flex-direction: column; gap: 0; }
+    .nav li { border-bottom: 1px solid var(--rule); opacity: 0; transform: translateY(8px); transition: opacity .4s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--i) * 45ms); }
+    .nav.open li { opacity: 1; transform: none; }
+    .nav ul a { display: block; padding: 16px 0; font-size: .86rem; }
+    .nav-extras { display: block; padding-top: 22px; }
+  }
+  @media (max-width: 520px) {
+    .logo { height: 40px; }
+    .scrolled .logo { height: 36px; }
+    .bar { gap: 10px; }
+    .tools { gap: 10px; }
+    .nav { padding-inline: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .nav, .nav li { transition: none !important; } }
+</style>
