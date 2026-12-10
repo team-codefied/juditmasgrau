@@ -534,6 +534,8 @@ section {
 }
 .video-card video {
   width: 100%;
+  height: auto;
+  object-fit: cover;
   display: block;
   background: #000;
   border-radius: 14px;
