@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import logoDark from '../assets/logo-horizontal-dark.png';
+import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import SocialIcons from './SocialIcons.astro';
 import { SITE } from '../config/site';
@@ -18,7 +17,7 @@ const links = [
 <footer id="contacto" class="site-footer">
   <div class="wrap grid">
     <div class="col brand">
-      <Image src={logoDark} alt="Judit Masgrau Gomollón · Literatura infantil y juvenil" width={320} loading="lazy" class="flogo" />
+      <Logo tone="dark" size="footer" />
       <p class="blurb">
         <span data-l="es">Cuentos sobre la amistad, las diferencias y el valor de ser uno mismo.</span>
         <span data-l="ca">Contes sobre l’amistat, les diferències i el valor de ser un mateix.</span>
@@ -65,7 +64,6 @@ const links = [
   .site-footer { background: var(--green); color: #e8e1d3; padding: 88px 0 36px; position: relative; overflow: clip; }
   .site-footer::before { content: ''; position: absolute; width: 480px; height: 480px; border-radius: 50%; border: 1px solid rgba(205,185,143,.18); right: -140px; top: -220px; }
   .grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 64px; position: relative; }
-  .flogo { width: 300px; max-width: 100%; height: auto; display: block; margin-left: -4px; }
   .blurb { margin-top: 22px; max-width: 24em; color: #cfc7b6; }
   .ft { font-family: var(--sans); font-size: .74rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-soft); font-weight: 600; margin: 0 0 18px; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }

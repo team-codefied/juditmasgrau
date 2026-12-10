@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/logo-horizontal.png';
+import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import SocialIcons from './SocialIcons.astro';
 
@@ -17,7 +16,7 @@ const nav = [
 <header class="site-header" data-header>
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="Judit Masgrau Gomollón, inicio">
-      <Image src={logo} alt="Judit Masgrau Gomollón · Literatura infantil y juvenil" width={300} loading="eager" class="logo" />
+      <Logo />
     </a>
 
     <nav id="main-nav" class="nav" aria-label="Principal" data-nav>
@@ -61,14 +60,11 @@ const nav = [
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--header-h); transition: height .3s var(--ease); }
   .scrolled .bar { height: 64px; }
   .brand { display: block; flex: none; line-height: 0; }
-  .logo { height: 50px; width: auto; transition: height .3s var(--ease), transform .4s var(--ease); }
-  .scrolled .logo { height: 42px; }
-  .brand:hover .logo { transform: scale(1.02); }
 
-  .nav ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
+  .nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
   .nav a {
     text-decoration: none; font-size: .76rem; letter-spacing: .16em; text-transform: uppercase;
-    font-weight: 500; color: var(--soft); position: relative; padding: 8px 0; display: inline-block;
+    font-weight: 500; color: var(--soft); position: relative; padding: 8px 0; display: inline-block; white-space: nowrap;
     transition: color .25s;
   }
   .nav ul a::after {
@@ -97,7 +93,7 @@ const nav = [
   .burger[aria-expanded='true'] :global(.i-close) { opacity: 1; transform: none; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  @media (max-width: 1080px) {
+  @media (max-width: 1180px) {
     .desk-social { display: none; }
     .burger { display: grid; }
     .nav {
@@ -116,8 +112,6 @@ const nav = [
     .nav-extras { display: block; padding-top: 22px; }
   }
   @media (max-width: 520px) {
-    .logo { height: 40px; }
-    .scrolled .logo { height: 36px; }
     .bar { gap: 10px; }
     .tools { gap: 10px; }
     .nav { padding-inline: 20px; }
