@@ -50,11 +50,6 @@ function init() {
     };
   }
 
-  // privacy link opens the <details>
-  document.querySelector('[data-open-privacy]')?.addEventListener('click', () => {
-    (document.getElementById('privacidad') as HTMLDetailsElement | null)?.setAttribute('open', '');
-  });
-
   // reveal on scroll
   io?.disconnect();
   const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
@@ -69,4 +64,7 @@ function init() {
   }
 }
 
+// Run as soon as the script executes: astro:page-load waits for the window
+// load event, which would leave reveal-animated content invisible until then.
+init();
 document.addEventListener('astro:page-load', init);

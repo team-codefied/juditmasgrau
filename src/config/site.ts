@@ -5,31 +5,36 @@ export const SITE = {
   name: 'Judit Masgrau Gomollón',
   url: 'https://juditmasgrau.com',
   email: 'masgraujudith@gmail.com',
-  /**
-   * TODO(client): replace with Judit's real profile URLs.
-   * These are generic placeholders (the platforms' home pages) so no
-   * profile is invented. Set to '' to hide an icon.
-   */
+  /** Judit's author pages only. Never link her personal Facebook. */
   social: {
-    facebook: 'https://www.facebook.com/',
-    youtube: 'https://www.youtube.com/',
+    facebook: 'https://www.facebook.com/judit.masgrau.gomollon.escritora/',
+    instagram: 'https://instagram.com/juditmasgrauescritora',
   },
 } as const;
 
+/**
+ * MailerLite hosted sign-up form URL (from Judit's own account), one per
+ * language. While empty, sign-ups open a pre-filled email. See NEWSLETTER.md.
+ */
+export const NEWSLETTER_FORM = { es: '', ca: '' };
+
 export type Lang = 'es' | 'ca';
 
-/** Amazon.es links. Primary links are the ones supplied for the site. */
+/**
+ * Amazon.es links per edition. Empty string = link not supplied yet, so that
+ * button is not shown. Paste the URL here to add it.
+ */
 export const AMAZON = {
-  feli: {
-    primary: 'https://www.amazon.es/FELI-DAVID-LENGUAJE-LOS-VALIENTES-ebook/dp/B0HN3HGBZ7/',
+  feliEs: {
+    kindle: 'https://www.amazon.es/FELI-DAVID-LENGUAJE-LOS-VALIENTES-ebook/dp/B0HN3HGBZ7/',
     paperback: 'https://www.amazon.es/dp/1969282517',
-    catalan: 'https://www.amazon.es/dp/1969282606',
   },
-  tomas: {
-    primary:
-      'https://www.amazon.es/Tom%C3%A1s-campesino-Conchita-Masgrau-Gomoll%C3%B3n-ebook/dp/B0HS67P8KM/',
-    catalan: 'https://www.amazon.es/dp/1969282614',
+  feliCa: { kindle: '', paperback: 'https://www.amazon.es/dp/1969282606' },
+  tomasEs: {
+    kindle: 'https://www.amazon.es/Tom%C3%A1s-campesino-Conchita-Masgrau-Gomoll%C3%B3n-ebook/dp/B0HS67P8KM/',
+    paperback: '',
   },
+  tomasCa: { kindle: '', paperback: 'https://www.amazon.es/dp/1969282614' },
 } as const;
 
 /**

@@ -13,13 +13,12 @@ interface Props {
   tagline: string;
   /** Paragraphs; the first is always visible, the rest sit behind "read more". */
   description: string[];
-  amazonUrl: string;
-  extras?: { href: string; label: string }[];
+  links: { kindle: string; paperback: string };
 }
-const { index = 0, lang, cover, eyebrow, title, tagline, description, amazonUrl, extras = [] } = Astro.props;
+const { index = 0, lang, cover, eyebrow, title, tagline, description, links } = Astro.props;
 const t = lang === 'es'
-  ? { badge: 'Edición en castellano', buy: 'Comprar en Amazon', more: 'Leer más', cover: 'Portada de', newTab: ' (se abre en una pestaña nueva)' }
-  : { badge: 'Edició en català', buy: 'Comprar a Amazon', more: 'Llegir-ne més', cover: 'Coberta de', newTab: ' (s’obre en una pestanya nova)' };
+  ? { badge: 'Edición en castellano', paperback: 'Tapa blanda', buy: 'en Amazon', more: 'Leer más', cover: 'Portada de', newTab: ' (se abre en una pestaña nueva)' }
+  : { badge: 'Edició en català', paperback: 'Tapa tova', buy: 'a Amazon', more: 'Llegir-ne més', cover: 'Coberta de', newTab: ' (s’obre en una pestanya nova)' };
 ---
 
 <article class="book-card" lang={lang} data-reveal style={`--i:${index % 2}`}>
@@ -42,22 +41,22 @@ const t = lang === 'es'
     </div>
 
     <div class="book-actions">
-      <a class="btn" href={amazonUrl} target="_blank" rel="noopener noreferrer">
-        {t.buy}
-        <Icon name="arrow" />
-        <span class="sr-only">{t.newTab}</span>
-      </a>
-      {extras.length > 0 && (
-        <div class="formats">
-          {extras.map((e) => <a class="link" href={e.href} target="_blank" rel="noopener noreferrer">{e.label}</a>)}
-        </div>
-      )}
+      {[
+        { href: links.kindle, label: 'Kindle' },
+        { href: links.paperback, label: t.paperback },
+      ].filter((b) => b.href).map((b, n) => (
+        <a class:list={['btn', { line: n === 1 }]} href={b.href} target="_blank" rel="noopener noreferrer" aria-label={`${b.label} ${t.buy}: ${title}${t.newTab}`}>
+          {b.label}
+          <Icon name="arrow" />
+        </a>
+      ))}
     </div>
   </div>
 </article>
 
 <style>
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .book-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .desc :global(p) { color: var(--soft); }
   details summary { cursor: pointer; width: fit-content; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: var(--green); margin-bottom: 12px; list-style: none; }
   details summary::-webkit-details-marker { display: none; }
