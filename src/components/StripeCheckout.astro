@@ -4,7 +4,7 @@ import feliEs from '../assets/feli-portada.jpg';
 import feliCa from '../assets/feli-portada-ca.jpg';
 import tomasEs from '../assets/tomas-portada.jpg';
 import tomasCa from '../assets/tomas-portada-ca.jpg';
-import { SITE, SIGNED_PRODUCTS, MAX_QUANTITY } from '../config/site';
+import { SITE, SIGNED_PRODUCTS, MAX_QUANTITY, PAYMENT_LINKS } from '../config/site';
 
 const products = [
   { p: SIGNED_PRODUCTS.feliEs, cover: feliEs, title: 'Feli, David y el lenguaje de los valientes', note: 'Castellano · tapa blanda · firmado y dedicado' },
@@ -12,6 +12,9 @@ const products = [
   { p: SIGNED_PRODUCTS.tomasEs, cover: tomasEs, title: 'Tomás el campesino y la oruga Conchita', note: 'Castellano · tapa blanda a todo color · firmado y dedicado' },
   { p: SIGNED_PRODUCTS.tomasCa, cover: tomasCa, title: 'Tomàs el pagès i l’eruga Conxita', note: 'Català · tapa tova a tot color · signat i dedicat' },
 ];
+// client_reference_id records which edition was chosen on the Stripe payment.
+const payUrl = (book: keyof typeof PAYMENT_LINKS, id: string, lang: string) =>
+  PAYMENT_LINKS[book] ? `${PAYMENT_LINKS[book]}?client_reference_id=${id}&locale=${lang === 'ca' ? 'es' : lang}` : '';
 const fmt = (c: number) => `${c / 100} €`;
 ---
 
@@ -25,12 +28,22 @@ const fmt = (c: number) => `${c / 100} €`;
     </div>
 
     <div class="shop" data-checkout data-email={SITE.email}>
-      {products.map(({ p, cover, title, note }, i) => (
+      {products.map(({ p, cover, title, note }, i) => {
+        const link = payUrl(p.id.startsWith('feli') ? 'feli' : 'tomas', p.id, p.lang);
+        return (
         <div class="item" data-reveal style={`--i:${i % 2}`} data-product={p.id}>
           <Image class="thumb" src={cover} alt={`Portada de ${title}`} height={240} loading="lazy" />
           <h3 lang={p.lang}>{title}</h3>
           <div class="price">{fmt(p.unitAmount)}</div>
           <p class="small" lang={p.lang}>{note}</p>
+          {link ? (
+            <div class="paylink">
+              <a class="btn" href={link} target="_blank" rel="noopener noreferrer">
+                <span data-l="es">Pedir firmado</span><span data-l="ca">Demanar signat</span>
+              </a>
+            </div>
+          ) : (
+            <Fragment>
           <label class="qty">
             <span data-l="es">Cantidad</span><span data-l="ca">Quantitat</span>
             <select data-qty>
@@ -44,12 +57,15 @@ const fmt = (c: number) => `${c / 100} €`;
             </button>
           </div>
           <p class="checkout-msg" role="status" aria-live="polite" data-msg></p>
+            </Fragment>
+          )}
         </div>
-      ))}
+        );
+      })}
     </div>
     <p class="small center" style="margin-top:28px">
-      <span data-l="es">Pago seguro mediante Stripe. Tras pagar podrás indicar el nombre para la dedicatoria.</span>
-      <span data-l="ca">Pagament mitjançant Stripe. Un cop pagat podràs indicar el nom per a la dedicatòria.</span>
+      <span data-l="es">Pago mediante Stripe. En la página de pago puedes escribir el nombre para la dedicatoria.</span>
+      <span data-l="ca">Pagament mitjançant Stripe. A la pàgina de pagament pots escriure el nom per a la dedicatòria.</span>
     </p>
   </div>
 </section>
@@ -69,6 +85,7 @@ const fmt = (c: number) => `${c / 100} €`;
     const email = root.dataset.email ?? '';
 
     root.querySelectorAll<HTMLElement>('.item').forEach((item) => {
+      if (!item.querySelector('[data-buy]')) return; // uses a Stripe Payment Link
       const btn = item.querySelector<HTMLButtonElement>('[data-buy]')!;
       const msg = item.querySelector<HTMLElement>('[data-msg]')!;
       const label = btn.querySelector<HTMLElement>('.label')!;

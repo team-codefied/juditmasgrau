@@ -837,3 +837,7 @@ section {
     transform: none;
   }
 }
+
+.paylink {
+  margin-top: 18px;
+}

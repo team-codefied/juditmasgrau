@@ -1,0 +1,3 @@
+{
+  "redirects": [{ "source": "/materiales", "destination": "/materiales/", "permanent": true }]
+}

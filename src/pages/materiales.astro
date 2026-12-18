@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import tomas from '../assets/tomas-portada.jpg';
+import feli from '../assets/feli-portada.jpg';
+import judit from '../assets/judit.jpg';
+import huerto from '../assets/judit-huerto.jpg';
+import { SITE } from '../config/site';
+
+// The two colouring-sheet PDFs (tomas-laminas-*.pdf) are the newsletter gift
+// and are deliberately NOT listed here. File names must not change: emails link to them.
+const items = [
+  {
+    img: tomas,
+    title: { es: 'Tomás · Cuaderno de lectura y actividades', ca: 'Tomàs · Quadern de lectura i activitats' },
+    text: {
+      es: 'Para Infantil y primer ciclo de Primaria. Preguntas de comprensión, emociones, láminas para colorear y un diploma de lector. 9 páginas listas para imprimir.',
+      ca: 'Per a Infantil i cicle inicial de Primària. Preguntes de comprensió, emocions, làmines per pintar i un diploma de lector. 9 pàgines a punt per imprimir.',
+    },
+    files: { es: 'tomas-cuaderno-actividades-castellano.pdf', ca: 'tomas-quadern-activitats-catala.pdf' },
+  },
+  {
+    img: feli,
+    title: { es: 'Feli · Guía didáctica para el profesorado', ca: 'Feli · Guia didàctica per al professorat' },
+    text: {
+      es: 'De 5.º de Primaria a 2.º de ESO. Antes, durante y después de la lectura, capítulo a capítulo, con actividades para trabajar la amistad y el acoso escolar en clase. 7 páginas.',
+      ca: 'De 5è de Primària a 2n d’ESO. Abans, durant i després de la lectura, capítol a capítol, amb activitats per treballar l’amistat i l’assetjament escolar a classe. 7 pàgines.',
+    },
+    files: { es: 'feli-guia-didactica-castellano.pdf', ca: 'feli-guia-didactica-catala.pdf' },
+  },
+  {
+    img: judit,
+    title: { es: 'Visitas de autora a colegios y bibliotecas', ca: 'Visites d’autora a escoles i biblioteques' },
+    text: {
+      es: 'Cómo es una visita de Judit con cada libro, para qué edades, cuánto dura y qué recibe el centro. 3 páginas.',
+      ca: 'Com és una visita de la Judit amb cada llibre, per a quines edats, quant dura i què rep el centre. 3 pàgines.',
+    },
+    files: { es: 'kit-visitas-castellano.pdf', ca: 'kit-visites-catala.pdf' },
+  },
+  {
+    img: huerto,
+    title: { es: 'Dossier de prensa', ca: 'Dossier de premsa' },
+    text: {
+      es: 'Nota de prensa, los libros, la autora, temas para entrevistas e imágenes disponibles. 3 páginas.',
+      ca: 'Nota de premsa, els llibres, l’autora, temes per a entrevistes i imatges disponibles. 3 pàgines.',
+    },
+    files: { es: 'dossier-prensa-castellano.pdf', ca: 'dossier-premsa-catala.pdf' },
+  },
+];
+const label = { es: 'Castellano · PDF', ca: 'Català · PDF' };
+const langs = ['es', 'ca'] as const;
+---
+
+<BaseLayout
+  title="Material para colegios y bibliotecas · Judit Masgrau Gomollón"
+  description="Material gratuito para el profesorado y las bibliotecas: cuaderno de actividades de Tomás, guía didáctica de Feli, visitas de autora y dossier de prensa, en castellano y en catalán."
+>
+  <section class="mhero">
+    <div class="wrap" data-reveal>
+      <span class="eyebrow"><span data-l="es">Colegios, bibliotecas y prensa</span><span data-l="ca">Escoles, biblioteques i premsa</span></span>
+      <h1><span data-l="es">Material para descargar</span><span data-l="ca">Material per descarregar</span></h1>
+      <div class="rule"></div>
+      <p class="lede" data-l="es">Todo el material es gratuito y se puede imprimir y usar en clase o en la biblioteca. Está en castellano y en catalán.</p>
+      <p class="lede" data-l="ca">Tot el material és gratuït i es pot imprimir i fer servir a classe o a la biblioteca. És en català i en castellà.</p>
+    </div>
+  </section>
+
+  <section class="mlist">
+    <div class="wrap">
+      <div class="mgrid">
+        {items.map((m, i) => (
+          <article class="mcard" data-reveal style={`--i:${i % 3}`}>
+            <Image src={m.img} alt="" width={220} class="thumb" loading="lazy" />
+            <h2><span data-l="es">{m.title.es}</span><span data-l="ca">{m.title.ca}</span></h2>
+            <p data-l="es">{m.text.es}</p>
+            <p data-l="ca">{m.text.ca}</p>
+            {/* One button row per UI language, with that language first. */}
+            {langs.map((ui) => (
+              <div class="dl" data-l={ui}>
+                {(ui === 'es' ? langs : (['ca', 'es'] as const)).map((f, n) => (
+                  <a class:list={['btn', { line: n === 1 }]} href={`/materiales/pdf/${m.files[f]}`} download>{label[f]}</a>
+                ))}
+              </div>
+            ))}
+          </article>
+        ))}
+      </div>
+
+      <div class="note" data-reveal>
+        <p data-l="es">Para organizar una visita, pedir ejemplares para el centro o una entrevista, escribe a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+        <p data-l="ca">Per organitzar una visita, demanar exemplars per al centre o una entrevista, escriu a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .mhero { padding: 72px 0 32px; background: radial-gradient(900px 420px at 85% -10%, #f3e9d6 0%, transparent 60%); }
+  h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); }
+  .mlist { padding-top: 24px; }
+  .mgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .mcard { background: #fff; border: 1px solid var(--rule); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; align-items: flex-start; }
+  .mcard:hover { box-shadow: var(--shadow-md); }
+  .thumb { width: 104px; height: auto; border-radius: 4px; box-shadow: 0 12px 24px -10px rgba(31,29,27,.4); margin-bottom: 24px; }
+  h2 { font-size: 1.45rem; }
+  p { color: var(--soft); }
+  .dl { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 12px; }
+  .dl :global(.btn) { padding: 13px 22px; }
+  .note { background: var(--stone); border-radius: 16px; padding: 28px 32px; margin-top: 48px; }
+  .note p { margin: 0; overflow-wrap: anywhere; }
+  @media (max-width: 860px) { .mgrid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .mcard { padding: 28px 22px; } .dl, .dl :global(.btn) { width: 100%; } }
+</style>

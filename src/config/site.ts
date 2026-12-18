@@ -33,6 +33,16 @@ export const AMAZON = {
 } as const;
 
 /**
+ * Judit's own Stripe Payment Links (live), from the 17 Dec 2026 update pack.
+ * One per book; both languages of a book share it. Empty string = that book
+ * falls back to the server Checkout route, then to a pre-filled email.
+ */
+export const PAYMENT_LINKS = {
+  feli: 'https://buy.stripe.com/3cI28r3jZe7c1Pz64Se7m00', // 14 EUR
+  tomas: 'https://buy.stripe.com/8x26oH7Af9QW65P9h4e7m01', // 16 EUR
+} as const;
+
+/**
  * Signed copies sold through Stripe Checkout.
  * Amounts live ONLY on the server (see /api/create-checkout-session):
  * the browser sends a product id, never a price.
